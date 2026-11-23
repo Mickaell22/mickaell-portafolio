@@ -34,9 +34,25 @@ const es: AboutContent = {
   bio:
     "Desarrollador fullstack freelance con proyectos reales en producción: sistemas clínicos, " +
     "SaaS gastronómico con IA, simuladores de examen universitarios. " +
-    "Estudiante de 9no semestre de Ingeniería de Software en la Universidad de Guayaquil. " +
+    "Pasante de desarrollo en el ERP corporativo de Grupo Lucky y estudiante de 9no semestre de Ingeniería de Software en la Universidad de Guayaquil. " +
     "Trabajo con Python, React y Flutter, y me estoy especializando en ciberseguridad.",
   experiences: [
+    {
+      company: "Grupo Lucky",
+      role: "Pasante · Desarrollo de software",
+      period: "Ago. 2026 — actual",
+      current: true,
+      summary:
+        "ERP corporativo multi-repo de la operación de Ecuador: 5 backends .NET en capas con Dapper sobre stored procedures de SQL Server y frontends Angular, en los módulos de RRHH, compras y finanzas.",
+      highlights: [
+        "Calculador de décimos tercero y cuarto construido de cero: stored procedures, API .NET en 4 capas y pantalla Angular, con cálculo persistido por corrida, CSV oficial del Ministerio del Trabajo, envío a Tesorería y cierre de período",
+        "Un reporte de asistencia que no terminaba de cargar pasó a búsquedas O(1) por diccionario en vez de recorrer filas × días × marcas",
+        "Bitácora de compras llevada de demo a producción (PHP + MySQL): extracción de órdenes y facturas con pdf.js en el navegador y gráficos SVG propios",
+        "En el ERP nuevo (Angular 19): flujo de postulantes a Maestro de Personal y anulación de solicitudes de compra con el control de acceso en la capa de datos",
+        "17 incidencias de producción resueltas, cada fix verificado contra la base real antes de darlo por bueno",
+      ],
+      stack: [".NET", "C#", "Dapper", "SQL Server", "Angular", "TypeScript", "PHP", "MySQL"],
+    },
     {
       company: "Facilito",
       role: "Co-fundador · Desarrollador fullstack",
@@ -119,11 +135,11 @@ const es: AboutContent = {
     },
   ],
   skillGroups: [
-    { label: "Backend", skills: ["Python", "Django", "DRF", "FastAPI", "Flask", "Node.js", "Express", "NestJS", "C#", "Java", "PHP"] },
-    { label: "Frontend", skills: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Zustand", "Material UI", "Tailwind CSS", "Vite"] },
+    { label: "Backend", skills: ["Python", "Django", "DRF", "FastAPI", "Flask", "Node.js", "Express", "NestJS", ".NET", "C#", "Dapper", "Java", "PHP"] },
+    { label: "Frontend", skills: ["React", "Next.js", "Angular", "TypeScript", "Redux Toolkit", "Zustand", "Material UI", "Tailwind CSS", "Vite"] },
     { label: "Mobile", skills: ["Flutter", "Dart", "Riverpod", "React Native", "Expo"] },
-    { label: "Bases de datos", skills: ["PostgreSQL", "MySQL", "SQLite", "Firestore", "SQLAlchemy", "Prisma", "Sequelize", "TypeORM"] },
-    { label: "Testing", skills: ["pytest", "Jest", "Supertest", "Vitest", "Testing Library", "JUnit", "Mockito"] },
+    { label: "Bases de datos", skills: ["PostgreSQL", "SQL Server", "MySQL", "SQLite", "Firestore", "SQLAlchemy", "Prisma", "Sequelize", "TypeORM"] },
+    { label: "Testing", skills: ["pytest", "Jest", "Supertest", "Vitest", "Testing Library", "JUnit", "Mockito", "Playwright"] },
     { label: "DevOps", skills: ["Git", "Docker", "nginx", "GitHub Actions", "Railway", "VPS", "Linux"] },
     { label: "IA", skills: ["Anthropic SDK", "OpenAI SDK", "Whisper", "MCP", "RAG", "ChromaDB"] },
     { label: "Ciberseguridad", skills: ["Kali Linux", "Nmap", "Wireshark"] },
@@ -134,9 +150,25 @@ const en: AboutContent = {
   bio:
     "Freelance fullstack developer with real projects in production: clinical systems, " +
     "an AI-powered restaurant SaaS, and university exam simulators. " +
-    "Ninth-semester Software Engineering student at the University of Guayaquil. " +
+    "Software development intern on Grupo Lucky's corporate ERP and ninth-semester Software Engineering student at the University of Guayaquil. " +
     "I work with Python, React and Flutter, and I'm specializing in cybersecurity.",
   experiences: [
+    {
+      company: "Grupo Lucky",
+      role: "Intern · Software Development",
+      period: "Aug 2026 — present",
+      current: true,
+      summary:
+        "Multi-repo corporate ERP for the Ecuador operation: 5 layered .NET backends using Dapper over SQL Server stored procedures, plus Angular frontends, across HR, purchasing and finance modules.",
+      highlights: [
+        "Built the 13th and 14th month bonus calculator from scratch: stored procedures, a 4-layer .NET API and an Angular screen, with per-run persisted results, the official Ministry of Labor CSV, hand-off to Treasury and period closing",
+        "An attendance report that never finished loading moved to O(1) dictionary lookups instead of scanning rows × days × punches",
+        "Took a purchasing log from demo to production (PHP + MySQL): order and invoice extraction with pdf.js in the browser and hand-made SVG charts",
+        "In the new ERP (Angular 19): the applicant-to-employee-record flow and purchase request cancellation, with access control enforced in the data layer",
+        "Resolved 17 production incidents, each fix verified against the real database before calling it done",
+      ],
+      stack: [".NET", "C#", "Dapper", "SQL Server", "Angular", "TypeScript", "PHP", "MySQL"],
+    },
     {
       company: "Facilito",
       role: "Co-founder · Fullstack Developer",
@@ -219,11 +251,11 @@ const en: AboutContent = {
     },
   ],
   skillGroups: [
-    { label: "Backend", skills: ["Python", "Django", "DRF", "FastAPI", "Flask", "Node.js", "Express", "NestJS", "C#", "Java", "PHP"] },
-    { label: "Frontend", skills: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Zustand", "Material UI", "Tailwind CSS", "Vite"] },
+    { label: "Backend", skills: ["Python", "Django", "DRF", "FastAPI", "Flask", "Node.js", "Express", "NestJS", ".NET", "C#", "Dapper", "Java", "PHP"] },
+    { label: "Frontend", skills: ["React", "Next.js", "Angular", "TypeScript", "Redux Toolkit", "Zustand", "Material UI", "Tailwind CSS", "Vite"] },
     { label: "Mobile", skills: ["Flutter", "Dart", "Riverpod", "React Native", "Expo"] },
-    { label: "Databases", skills: ["PostgreSQL", "MySQL", "SQLite", "Firestore", "SQLAlchemy", "Prisma", "Sequelize", "TypeORM"] },
-    { label: "Testing", skills: ["pytest", "Jest", "Supertest", "Vitest", "Testing Library", "JUnit", "Mockito"] },
+    { label: "Databases", skills: ["PostgreSQL", "SQL Server", "MySQL", "SQLite", "Firestore", "SQLAlchemy", "Prisma", "Sequelize", "TypeORM"] },
+    { label: "Testing", skills: ["pytest", "Jest", "Supertest", "Vitest", "Testing Library", "JUnit", "Mockito", "Playwright"] },
     { label: "DevOps", skills: ["Git", "Docker", "nginx", "GitHub Actions", "Railway", "VPS", "Linux"] },
     { label: "AI", skills: ["Anthropic SDK", "OpenAI SDK", "Whisper", "MCP", "RAG", "ChromaDB"] },
     { label: "Cybersecurity", skills: ["Kali Linux", "Nmap", "Wireshark"] },

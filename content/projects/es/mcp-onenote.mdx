@@ -1,0 +1,42 @@
+---
+title: mcp-onenote
+area: fullstack
+description: "Servidor MCP para que Claude Code lea, busque y escriba en OneNote de escritorio a través de su interfaz COM: sin Azure ni Microsoft Graph, con el OCR de las capturas incluido y sin ninguna herramienta que pueda borrar."
+stack: ["Python", "MCP", "comtypes", "COM", "pytest"]
+github: "https://github.com/Mickaell22/mcp-onenote"
+demo: ""
+image: "/projects/mcp-onenote/1-flujo.png"
+gallery: []
+featured: false
+date: "2026-11-15"
+role: Proyecto propio
+---
+
+## Contexto
+
+Mis apuntes de la universidad viven en OneNote, llenos de capturas de pantalla. Quería preguntarle a Claude Code cosas como *"¿dónde hablé de subneteo?"* o *"¿qué error sale en la segunda captura de la clase 5?"* sin copiar y pegar nada.
+
+La vía oficial es Microsoft Graph, que obliga a registrar una app en Azure e iniciar sesión. En cambio, OneNote de escritorio expone una **interfaz COM** en la propia PC, y por ahí va este servidor: los apuntes solo viajan desde OneNote hasta el cliente MCP que los pide.
+
+## Qué puede hacer
+
+Nueve herramientas MCP, anotadas como de solo lectura o de escritura para que el cliente sepa cuáles cambian algo:
+
+- **Leer:** árbol de cuadernos, páginas recientes y cada página convertida a Markdown (títulos, listas, casillas, tablas, enlaces y adjuntos)
+- **Buscar** en todas las páginas, **incluido el texto reconocido por OCR en las imágenes**, sin distinguir mayúsculas ni tildes
+- **Ver imágenes:** adjunta las capturas para que el modelo las vea, no solo su texto
+- **Escribir:** crear una página o añadir contenido al final de una, a partir de Markdown
+
+**No hay ninguna herramienta para borrar ni sobrescribir.** Que un modelo pueda escribir en tus apuntes está bien; que pueda destruirlos, no.
+
+## Problemas que hubo que resolver
+
+- **Type library mal registrada:** en muchas instalaciones de Office de 64 bits, la type library de OneNote solo está registrada para Win32 y `pywin32` falla con "Biblioteca no registrada". El servidor la carga directamente desde `ONENOTE.EXE` con `comtypes`, que llama por vtable
+- **Un solo hilo COM:** todas las llamadas pasan por un hilo dedicado; si OneNote se cierra, la siguiente llamada reconecta sola
+- **Añadir sin reemplazar:** mandarle a OneNote un bloque existente hace que lo **reemplace entero**. Por eso añadir crea un bloque nuevo colocado debajo de todo lo que ya hay
+- **Imágenes de cuadernos en la nube:** OneNote no las descarga hasta que se abre la página. Si falta una, el servidor abre esa página, espera la descarga y **vuelve a la que tenías abierta**
+- **Búsqueda propia:** no depende del indexado de Windows; mantiene en memoria el texto de cada página (y su OCR) y solo relee las que cambiaron
+
+## Stack técnico
+
+Python 3.10+ con el SDK oficial de MCP, `comtypes` para la interfaz COM y Pillow para las imágenes. Tests con pytest sobre XML de ejemplo, sin necesidad de tener OneNote instalado.

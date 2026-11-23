@@ -1,0 +1,50 @@
+---
+title: Surco
+area: fullstack
+description: "Local music player for Android with no accounts and no ads: library scanned in an isolate with an incremental cache, synced lyrics, stats that never leave the phone and offline voice control with Vosk."
+stack: ["Flutter", "Dart", "Kotlin", "just_audio", "Vosk", "GitHub Actions"]
+github: "https://github.com/Mickaell22/surco"
+demo: "https://github.com/Mickaell22/surco/releases/latest"
+image: "/projects/surco/1-hero.png"
+gallery: ["/projects/surco/2-reproductor.png", "/projects/surco/3-youtube.png", "/projects/surco/4-listas.png", "/projects/surco/5-configuracion.png"]
+featured: true
+date: "2026-11-02"
+role: Personal project
+---
+
+## Context
+
+I wanted a player for my own music that didn't ask for an account, didn't show ads and didn't send anything to a server. I couldn't find one I liked, so I built it. It ships as an APK on GitHub Releases and is currently at version 1.5.
+
+## A fast library even with thousands of songs
+
+Scanning the phone and reading every file's tags is the slowest part of the app, so it never runs on the UI thread:
+
+- The scan runs in a separate `Isolate` and stores the result in a JSON cache on disk
+- On the next launch it only rereads new or changed files, comparing modification times
+- Cover art is extracted once into a cache, and lyrics are read on demand, also in an isolate
+- It reads `mp3`, `m4a`, `aac`, `flac`, `ogg`, `opus` and `wav`, plus `.m3u` playlists with relative or absolute paths
+
+## Honest stats that stay on the phone
+
+A play counts using Last.fm's rule: once half the song or 4 minutes have played, whichever comes first. Skipping a song doesn't count, and seeking with the bar doesn't inflate listening time. From that data the app builds the *Best of the week*, *Most played*, *Recently played* and *Discover* playlists on its own. Everything is stored in local files.
+
+## Hands-free, offline
+
+To use it on a motorcycle with a helmet on, it takes voice commands: *"Surco, next"*, *"pause"*, *"Surco, rock"* to play a playlist. Recognition runs on the device with **Vosk** and a closed vocabulary, inside an Android foreground service. The Spanish model (~40 MB) is downloaded only the first time.
+
+## Native parts in Kotlin
+
+What Flutter doesn't cover goes through platform channels to `MainActivity`: trimming audio **without re-encoding** using `MediaMuxer`, sharing through `FileProvider`, deleting files and backing up to a folder of your choice. The equalizer uses Android's native effects (`AndroidEqualizer`, `AndroidLoudnessEnhancer`) through `just_audio`, with no ffmpeg.
+
+Songs downloaded from YouTube are saved with title, artist, album, cover and lyrics **inside the file**. For that I wrote my own MP4 tag writer that builds the `ilst` atoms.
+
+## Releases and quality
+
+- **CI with GitHub Actions**: runs the tests, builds one APK per architecture (`arm64-v8a`, `armeabi-v7a`, `x86_64`), checks that each one is signed with the expected certificate and publishes them with a `SHA256SUMS.txt`
+- **In-app updates**: once a day it queries the GitHub API, downloads the new version and opens the installer
+- **Tests** for the pure-logic parts: the LRC lyrics parser, the MP4 tag writer, stats, settings, the updater and the voice commands
+
+## Tech stack
+
+Flutter 3.38 and Dart, with `just_audio` and `just_audio_background` for background playback, the notification and headset buttons. Kotlin for the native Android parts and Vosk for offline voice. Around 7,200 lines of Dart.

@@ -1,0 +1,53 @@
+---
+title: MickHub
+area: fullstack
+description: "Cliente de git de escritorio hecho a mi medida para dejar GitHub Desktop: GitHub y Azure DevOps a la vez con una cuenta por repo, cambios locales que nunca entran a un commit y resúmenes de commits con IA desde una API propia."
+stack: ["Flutter", "Dart", "FastAPI", "PostgreSQL", "DeepSeek", "GitHub Actions"]
+github: "https://github.com/Mickaell22/mickhub"
+demo: "https://github.com/Mickaell22/mickhub/releases/latest"
+image: "/projects/mickhub/1-cambios.png"
+gallery: ["/projects/mickhub/2-historial.png", "/projects/mickhub/3-personalizacion.png", "/projects/mickhub/4-tema-aventura.png", "/projects/mickhub/5-tema-muertos.png"]
+featured: true
+date: "2026-11-22"
+role: Proyecto propio
+---
+
+## Contexto
+
+Trabajo con repos de GitHub (los míos) y de Azure DevOps (los de la pasantía), cada uno con su propia identidad. GitHub Desktop no maneja las dos cosas a la vez, y en local siempre tengo cambios que sirven para correr el proyecto pero que nunca deben subirse. MickHub nació para eso. Lo uso todos los días y se publica como ejecutable portable para Windows y Linux.
+
+## Una cuenta por repo, sin tocar la config de git
+
+Una cuenta es una identidad (nombre y correo con los que firma) más su usuario de GitHub y sus organizaciones de Azure DevOps. Cada repo commitea, trae y sube con la suya, pasando la identidad por argumentos (`-c user.name/email`) en vez de reescribir la configuración global.
+
+**MickHub no guarda contraseñas ni tokens.** Se los pide al gestor de credenciales de git (`git credential fill`, el CLI de GitHub o Git Credential Manager) en el momento en que los necesita.
+
+## Cambios que nunca se suben
+
+- **Candado:** protege un archivo o un grupo entero para que no aparezca nunca para commit. Si un pull trae ese archivo, avisa en vez de fallar en silencio
+- **Grupos de cambios** al estilo de los changelists de JetBrains: los cambios se reparten por tarea, incluso por bloque dentro del mismo archivo, y cada grupo se commitea, aparta o descarta entero
+- **Pull sin miedo:** si hay cambios sin commitear en los mismos archivos, los aparta, trae y vuelve a ponerlos; los conflictos se resuelven con "mi versión", "la del remoto" o abriendo el editor en la línea exacta
+
+Los archivos en Latin-1 o con CRLF se commitean **byte por byte**: la salida de git se decodifica y vuelve a codificar sin perder nada, un caso que aparece seguido en repos legacy.
+
+## Resúmenes de commits con IA
+
+Al abrir un commit, MickHub muestra qué hizo de verdad, escrito por DeepSeek a partir del diff. Corre en una **API propia (FastAPI + PostgreSQL)** para que la key nunca viaje a cada equipo:
+
+- El resumen se guarda **por hash**, así el mismo commit que llega por varias ramas no se paga dos veces
+- El **reporte del período** junta los resúmenes ya hechos (hoy, esta semana, 30 días, por persona) sin volver a leer diffs
+- El botón del campo de mensaje propone el texto del commit a partir de lo marcado y del estilo de los últimos mensajes del repo
+
+## Pensado para trabajar con Claude Code
+
+El paquete `cli/` compila un comando `mickhub` que se engancha como hook de Claude Code. Cada sesión recibe su propio grupo de cambios, así varias sesiones pueden trabajar en el mismo repo sin mezclar lo que tocó cada una. El comando también **rechaza cualquier mensaje de commit con trailers de autoría** (`Co-Authored-By`, `Generated with`…), para que el único autor del historial sea yo.
+
+## Stack técnico
+
+**App:** Flutter desktop en Dart, ejecutando el `git` del sistema. Más de 13.000 líneas entre la app y el CLI, que se compila aparte con `dart compile exe` y reutiliza la lógica sin depender de Flutter.
+
+**API:** FastAPI + PostgreSQL con autenticación por token, desplegable en local o en Railway.
+
+**Calidad:** 13 archivos de tests (cuentas y credenciales, grupos de cambios, encoding, pull, apartados, resúmenes, actualizador) y releases automáticas con GitHub Actions, con `SHA256SUMS.txt` y aviso de actualización dentro de la app.
+
+**Detalle:** todo lo visual está dibujado por la app: 24 paletas, una escena distinta para cada día del año con la luna en su fase real y mascotas en pixel art que festejan cuando commiteas.

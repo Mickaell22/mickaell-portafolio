@@ -1,0 +1,50 @@
+---
+title: Surco
+area: fullstack
+description: "Reproductor de música local para Android, sin cuentas ni anuncios: biblioteca escaneada en un isolate con caché incremental, letras sincronizadas, estadísticas que no salen del teléfono y control por voz sin internet con Vosk."
+stack: ["Flutter", "Dart", "Kotlin", "just_audio", "Vosk", "GitHub Actions"]
+github: "https://github.com/Mickaell22/surco"
+demo: "https://github.com/Mickaell22/surco/releases/latest"
+image: "/projects/surco/1-hero.png"
+gallery: ["/projects/surco/2-reproductor.png", "/projects/surco/3-youtube.png", "/projects/surco/4-listas.png", "/projects/surco/5-configuracion.png"]
+featured: true
+date: "2026-11-02"
+role: Proyecto propio
+---
+
+## Contexto
+
+Quería un reproductor para mi propia música que no pidiera cuenta, no mostrara anuncios y no mandara nada a ningún servidor. Como no encontré uno que me convenciera, lo hice yo. Se publica como APK en GitHub Releases y va por la versión 1.5.
+
+## Biblioteca rápida aunque tengas miles de canciones
+
+Escanear el teléfono y leer las etiquetas de cada archivo es lo más lento de la app, así que no corre en el hilo de la interfaz:
+
+- El escaneo corre en un `Isolate` aparte y guarda el resultado en una caché JSON en disco
+- Al volver a abrir, solo relee los archivos nuevos o los que cambiaron, comparando su fecha de modificación
+- Las portadas se extraen una sola vez a una caché, y las letras se leen bajo demanda, también en un isolate
+- Lee `mp3`, `m4a`, `aac`, `flac`, `ogg`, `opus` y `wav`, más listas `.m3u` con rutas relativas o absolutas
+
+## Estadísticas honestas, sin salir del teléfono
+
+Una escucha se cuenta con la regla de Last.fm: cuando suena la mitad de la canción o 4 minutos, lo que pase primero. Saltar una canción no suma, y adelantar con la barra no infla el tiempo. Con esos datos la app arma sola las listas *Lo mejor de la semana*, *Más escuchadas*, *Escuchadas recientemente* y *Descubre*. Todo se guarda en archivos locales.
+
+## Manos libres sin internet
+
+Para usarlo en moto, con casco, se controla por voz: *"Surco, siguiente"*, *"pausa"*, *"Surco, rock"* para poner una lista. El reconocimiento corre en el dispositivo con **Vosk** y un vocabulario cerrado, dentro de un servicio Android en primer plano. El modelo en español (~40 MB) se descarga solo la primera vez.
+
+## Lo nativo, en Kotlin
+
+Lo que Flutter no cubre va por canales de plataforma hacia `MainActivity`: recortar un audio **sin recomprimirlo** con `MediaMuxer`, compartir con `FileProvider`, borrar archivos y hacer copias de seguridad en la carpeta que elijas. El ecualizador usa los efectos nativos de Android (`AndroidEqualizer`, `AndroidLoudnessEnhancer`) a través de `just_audio`, sin ffmpeg.
+
+Las canciones bajadas de YouTube se guardan con título, artista, álbum, portada y letra **dentro del archivo**. Para eso escribí un escritor propio de etiquetas MP4, que arma los átomos `ilst`.
+
+## Releases y calidad
+
+- **CI con GitHub Actions**: corre los tests, compila un APK por arquitectura (`arm64-v8a`, `armeabi-v7a`, `x86_64`), verifica que cada uno esté firmado con el certificado esperado y los publica con su `SHA256SUMS.txt`
+- **Actualización dentro de la app**: una vez al día consulta la API de GitHub, baja la versión nueva y abre el instalador
+- **Tests** de las partes con lógica pura: el parser de letras LRC, el escritor de etiquetas MP4, las estadísticas, los ajustes, el actualizador y los comandos de voz
+
+## Stack técnico
+
+Flutter 3.38 y Dart, con `just_audio` y `just_audio_background` para la reproducción en segundo plano, la notificación y los botones de los audífonos. Kotlin para lo nativo de Android y Vosk para la voz offline. Unas 7.200 líneas de Dart.

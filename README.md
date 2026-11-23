@@ -14,7 +14,7 @@
 
 ### Portafolio personal y CV dinámico, bilingüe ES/EN
 
-**12 proyectos documentados como case studies en MDX**<br/>
+**15 proyectos documentados como case studies en MDX**<br/>
 **CV en PDF formato Harvard, uno por idioma**<br/>
 **100 % estático: sin backend, sin base de datos**
 
@@ -159,7 +159,7 @@ Cada proyecto es un case study en MDX (`content/projects/{es,en}/`) con stack, r
   </tr>
 </table>
 
-Además: **Facilito** (SaaS multitenancy con chat IA), **Facturador**, **MotoVox** (intercom P2P para moto con Flutter + C vía FFI), **NovaMickTools**, **SimuladorPreguntas** y **TallerApp**. Todos están en [mickaell.novamicktools.com/proyectos](https://mickaell.novamicktools.com/proyectos).
+Además: **Surco** (reproductor de música para Android con voz offline), **MickHub** (cliente de git de escritorio con resúmenes de commits por IA), **mcp-onenote** (servidor MCP para OneNote vía COM), **Facilito** (SaaS multitenancy con chat IA), **Facturador**, **MotoVox** (intercom P2P para moto con Flutter + C vía FFI), **NovaMickTools**, **SimuladorPreguntas** y **TallerApp**. Todos están en [mickaell.novamicktools.com/proyectos](https://mickaell.novamicktools.com/proyectos).
 
 ---
 

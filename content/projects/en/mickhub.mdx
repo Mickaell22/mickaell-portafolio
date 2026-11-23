@@ -1,0 +1,53 @@
+---
+title: MickHub
+area: fullstack
+description: "A desktop git client built for my own workflow to replace GitHub Desktop: GitHub and Azure DevOps side by side with one account per repo, local changes that never slip into a commit, and AI commit summaries served by my own API."
+stack: ["Flutter", "Dart", "FastAPI", "PostgreSQL", "DeepSeek", "GitHub Actions"]
+github: "https://github.com/Mickaell22/mickhub"
+demo: "https://github.com/Mickaell22/mickhub/releases/latest"
+image: "/projects/mickhub/1-cambios.png"
+gallery: ["/projects/mickhub/2-historial.png", "/projects/mickhub/3-personalizacion.png", "/projects/mickhub/4-tema-aventura.png", "/projects/mickhub/5-tema-muertos.png"]
+featured: true
+date: "2026-11-22"
+role: Personal project
+---
+
+## Context
+
+I work with GitHub repos (my own) and Azure DevOps repos (from my internship), each with its own identity. GitHub Desktop can't handle both at once, and locally I always have changes that are needed to run a project but must never be pushed. MickHub was built for that. I use it every day, and it ships as a portable executable for Windows and Linux.
+
+## One account per repo, without touching git config
+
+An account is an identity (the name and email it signs with) plus its GitHub user and its Azure DevOps organizations. Each repo commits, pulls and pushes with its own, passing the identity as arguments (`-c user.name/email`) instead of rewriting the global config.
+
+**MickHub stores no passwords or tokens.** It asks git's credential manager for them (`git credential fill`, the GitHub CLI or Git Credential Manager) at the moment it needs them.
+
+## Changes that never get pushed
+
+- **Lock:** protects a file or a whole group so it never shows up for commit. If a pull brings that file in, it warns you instead of failing silently
+- **Change groups**, JetBrains-changelist style: changes are split by task, even by hunk within the same file, and each group is committed, shelved or discarded as a whole
+- **Fearless pull:** if there are uncommitted changes in the same files, it shelves them, pulls and puts them back; conflicts are resolved with "mine", "theirs" or by opening the editor at the exact line
+
+Files in Latin-1 or with CRLF are committed **byte for byte**: git's output is decoded and re-encoded without losing anything, which comes up often in legacy repos.
+
+## AI commit summaries
+
+When you open a commit, MickHub shows what it actually did, written by DeepSeek from the diff. It runs on **my own API (FastAPI + PostgreSQL)** so the key never travels to every machine:
+
+- Summaries are stored **by hash**, so the same commit reaching several branches is never paid for twice
+- The **period report** gathers the existing summaries (today, this week, 30 days, per person) without rereading diffs
+- A button in the message field drafts the commit message from the staged changes and the style of the repo's recent messages
+
+## Built to work with Claude Code
+
+The `cli/` package compiles a `mickhub` command that plugs into Claude Code as a hook. Each session gets its own change group, so several sessions can work in the same repo without mixing what each one touched. The command also **rejects any commit message carrying authorship trailers** (`Co-Authored-By`, `Generated with`…), so I'm the only author in the history.
+
+## Tech stack
+
+**App:** Flutter desktop in Dart, driving the system's `git`. Over 13,000 lines across the app and the CLI, which is compiled separately with `dart compile exe` and reuses the logic without depending on Flutter.
+
+**API:** FastAPI + PostgreSQL with token authentication, deployable locally or on Railway.
+
+**Quality:** 13 test files (accounts and credentials, change groups, encoding, pull, shelving, summaries, updater) and automated releases with GitHub Actions, with `SHA256SUMS.txt` and in-app update notices.
+
+**Details:** everything visual is drawn by the app: 24 palettes, a different scene for every day of the year with the moon in its real phase, and pixel-art pets that celebrate when you commit.

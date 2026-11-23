@@ -102,6 +102,17 @@ const es: CvContent = {
   ],
   experiences: [
     {
+      company: "Grupo Lucky",
+      location: "Guayaquil, Ecuador",
+      role: "Pasante de Desarrollo de Software",
+      period: "Ago. 2026 – actual",
+      bullets: [
+        "Construí de cero el calculador de décimos tercero y cuarto del ERP corporativo: stored procedures en SQL Server, API .NET en 4 capas con Dapper y pantalla Angular, con el CSV oficial del Ministerio del Trabajo y cierre de período.",
+        "Llevé un reporte de asistencia que no terminaba de cargar a búsquedas O(1) por diccionario, y una bitácora de compras de demo a producción (PHP + MySQL, extracción de PDF con pdf.js).",
+        "Resolví 17 incidencias de producción en módulos de RRHH, compras y finanzas, verificando cada fix contra la base real.",
+      ],
+    },
+    {
       company: "Facilito",
       location: "Guayaquil, Ecuador",
       role: "Co-fundador y Desarrollador Fullstack",
@@ -177,10 +188,10 @@ const es: CvContent = {
     },
   ],
   skills: [
-    ["Backend", "Python, Django, DRF, FastAPI, Flask, Node.js, Express, NestJS, C#, Java, PHP"],
-    ["Frontend", "React, Next.js, TypeScript, Redux Toolkit, Zustand, Material UI, Tailwind CSS, Vite"],
+    ["Backend", "Python, Django, DRF, FastAPI, Flask, Node.js, Express, NestJS, .NET, C#, Dapper, Java, PHP"],
+    ["Frontend", "React, Next.js, Angular, TypeScript, Redux Toolkit, Zustand, Material UI, Tailwind CSS, Vite"],
     ["Mobile", "Flutter, Dart, Riverpod, React Native, Expo"],
-    ["Bases de datos", "PostgreSQL, MySQL, SQLite, Firestore · ORMs: SQLAlchemy/Alembic, Prisma, Sequelize, TypeORM"],
+    ["Bases de datos", "PostgreSQL, SQL Server, MySQL, SQLite, Firestore · ORMs: SQLAlchemy/Alembic, Prisma, Sequelize, TypeORM"],
     ["Testing y DevOps", "pytest, Jest, Supertest, Vitest, Testing Library, JUnit · Docker (multi-stage, non-root), nginx, GitHub Actions (CI/CD), Railway, Linux, Git"],
     ["IA y seguridad", "Anthropic SDK, OpenAI SDK, Whisper, MCP, RAG (embeddings + ChromaDB) · Kali Linux (aprendizaje activo), Nmap, Wireshark"],
     ["Idiomas", "Español (nativo), Inglés (B2 — lectura, escritura técnica, conversacional)"],
@@ -234,6 +245,17 @@ const en: CvContent = {
     },
   ],
   experiences: [
+    {
+      company: "Grupo Lucky",
+      location: "Guayaquil, Ecuador",
+      role: "Software Development Intern",
+      period: "Aug. 2026 – present",
+      bullets: [
+        "Built the corporate ERP's 13th and 14th month bonus calculator from scratch: SQL Server stored procedures, a 4-layer .NET API with Dapper and an Angular screen, including the official Ministry of Labor CSV and period closing.",
+        "Turned an attendance report that never finished loading into O(1) dictionary lookups, and took a purchasing log from demo to production (PHP + MySQL, PDF extraction with pdf.js).",
+        "Resolved 17 production incidents across HR, purchasing and finance modules, verifying every fix against the real database.",
+      ],
+    },
     {
       company: "Facilito",
       location: "Guayaquil, Ecuador",
@@ -310,10 +332,10 @@ const en: CvContent = {
     },
   ],
   skills: [
-    ["Backend", "Python, Django, DRF, FastAPI, Flask, Node.js, Express, NestJS, C#, Java, PHP"],
-    ["Frontend", "React, Next.js, TypeScript, Redux Toolkit, Zustand, Material UI, Tailwind CSS, Vite"],
+    ["Backend", "Python, Django, DRF, FastAPI, Flask, Node.js, Express, NestJS, .NET, C#, Dapper, Java, PHP"],
+    ["Frontend", "React, Next.js, Angular, TypeScript, Redux Toolkit, Zustand, Material UI, Tailwind CSS, Vite"],
     ["Mobile", "Flutter, Dart, Riverpod, React Native, Expo"],
-    ["Databases", "PostgreSQL, MySQL, SQLite, Firestore · ORMs: SQLAlchemy/Alembic, Prisma, Sequelize, TypeORM"],
+    ["Databases", "PostgreSQL, SQL Server, MySQL, SQLite, Firestore · ORMs: SQLAlchemy/Alembic, Prisma, Sequelize, TypeORM"],
     ["Testing & DevOps", "pytest, Jest, Supertest, Vitest, Testing Library, JUnit · Docker (multi-stage, non-root), nginx, GitHub Actions (CI/CD), Railway, Linux, Git"],
     ["AI & security", "Anthropic SDK, OpenAI SDK, Whisper, MCP, RAG (embeddings + ChromaDB) · Kali Linux (active learning), Nmap, Wireshark"],
     ["Languages", "Spanish (native), English (B2 — reading, technical writing, conversational)"],
