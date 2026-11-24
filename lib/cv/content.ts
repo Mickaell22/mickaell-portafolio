@@ -109,7 +109,7 @@ const es: CvContent = {
       bullets: [
         "Construí de cero el calculador de décimos tercero y cuarto del ERP corporativo: stored procedures en SQL Server, API .NET en 4 capas con Dapper y pantalla Angular, con el CSV oficial del Ministerio del Trabajo y cierre de período.",
         "Llevé un reporte de asistencia que no terminaba de cargar a búsquedas O(1) por diccionario, y una bitácora de compras de demo a producción (PHP + MySQL, extracción de PDF con pdf.js).",
-        "Resolví 17 incidencias de producción en módulos de RRHH, compras y finanzas, verificando cada fix contra la base real.",
+        "Resolví 18 incidencias de producción en módulos de RRHH, compras y finanzas, verificando cada fix contra la base real.",
       ],
     },
     {
@@ -253,7 +253,7 @@ const en: CvContent = {
       bullets: [
         "Built the corporate ERP's 13th and 14th month bonus calculator from scratch: SQL Server stored procedures, a 4-layer .NET API with Dapper and an Angular screen, including the official Ministry of Labor CSV and period closing.",
         "Turned an attendance report that never finished loading into O(1) dictionary lookups, and took a purchasing log from demo to production (PHP + MySQL, PDF extraction with pdf.js).",
-        "Resolved 17 production incidents across HR, purchasing and finance modules, verifying every fix against the real database.",
+        "Resolved 18 production incidents across HR, purchasing and finance modules, verifying every fix against the real database.",
       ],
     },
     {
