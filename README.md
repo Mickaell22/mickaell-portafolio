@@ -62,7 +62,7 @@
 
 ## Sobre el proyecto
 
-Portafolio personal de **Mickaell Morán**, desarrollador fullstack freelance y estudiante de Ingeniería de Software en la Universidad de Guayaquil (noveno semestre). Trabajo principalmente con **Python**, **React** y **Flutter**.
+Portafolio personal de **Mickaell Morán**, desarrollador fullstack freelance y estudiante de Ingeniería de Software en la Universidad de Guayaquil (décimo y último semestre). Trabajo principalmente con **Python**, **React** y **Flutter**.
 
 El sitio está hecho con Next.js App Router. El contenido vive en MDX versionado en git, todo está en español e inglés y el CV se descarga en PDF en cada idioma. No hay backend ni base de datos: se prerenderiza y se sirve estático.
 
