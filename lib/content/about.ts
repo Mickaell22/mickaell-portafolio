@@ -34,7 +34,7 @@ const es: AboutContent = {
   bio:
     "Desarrollador fullstack freelance con proyectos reales en producción: sistemas clínicos, " +
     "SaaS gastronómico con IA, simuladores de examen universitarios. " +
-    "Pasante de desarrollo en el ERP corporativo de Grupo Lucky y estudiante de 9no semestre de Ingeniería de Software en la Universidad de Guayaquil. " +
+    "Pasante de desarrollo en el ERP corporativo de Grupo Lucky y estudiante de 10mo (último) semestre de Ingeniería de Software en la Universidad de Guayaquil. " +
     "Trabajo con Python, React y Flutter, y me estoy especializando en ciberseguridad.",
   experiences: [
     {
@@ -49,17 +49,17 @@ const es: AboutContent = {
         "Un reporte de asistencia que no terminaba de cargar pasó a búsquedas O(1) por diccionario en vez de recorrer filas × días × marcas",
         "Bitácora de compras llevada de demo a producción (PHP + MySQL): extracción de órdenes y facturas con pdf.js en el navegador y gráficos SVG propios",
         "En el ERP nuevo (Angular 19): flujo de postulantes a Maestro de Personal y anulación de solicitudes de compra con el control de acceso en la capa de datos",
-        "18 incidencias de producción resueltas, cada fix verificado contra la base real antes de darlo por bueno",
+        "Más de 30 incidencias de producción resueltas, cada fix verificado contra la base real antes de darlo por bueno",
       ],
       stack: [".NET", "C#", "Dapper", "SQL Server", "Angular", "TypeScript", "PHP", "MySQL"],
     },
     {
       company: "Facilito",
       role: "Co-fundador · Desarrollador fullstack",
-      period: "Feb. 2026 — actual",
-      current: true,
+      period: "Feb. 2026 — Nov. 2026",
+      current: false,
       summary:
-        "SaaS gastronómico multitenancy con IA integrada. Co-propietario junto a mi jefe. En producción.",
+        "SaaS gastronómico multitenancy con IA integrada. Co-propietario junto a mi jefe. Quedó construido, pero no llegó a lanzarse.",
       highlights: [
         "Backend en Django 5 + DRF + PostgreSQL con arquitectura multitenancy",
         "Chat IA con Claude Haiku y transcripción de pedidos por voz con Whisper",
@@ -90,7 +90,7 @@ const es: AboutContent = {
       summary:
         "Lideré el desarrollo del SimuladorPreguntas y automaticé procesos internos con scripts que redujeron horas de trabajo manual a minutos.",
       highlights: [
-        "Lideré frontend, backend, pruebas y deploy en VPS del SimuladorPreguntas",
+        "Lideré frontend, backend, pruebas y deploy en VPS del SimuladorPreguntas, con el que los estudiantes que ingresan practican para el examen de admisión de la SENESCYT",
         "Script de renombrado masivo: procesé en 5 minutos lo que tomaba a un compañero una tarde completa por grupo (70+ archivos)",
         "Script de red DHCP: automaticé el reset de conectividad, eliminando la dependencia de soporte técnico para todo el área",
       ],
@@ -103,7 +103,7 @@ const es: AboutContent = {
       degree: "Ingeniería de Software",
       period: "2021 — actual",
       current: true,
-      note: "9no semestre",
+      note: "10mo semestre (de 10)",
     },
     {
       institution: "Universidad de Guayaquil — FCMF",
@@ -150,7 +150,7 @@ const en: AboutContent = {
   bio:
     "Freelance fullstack developer with real projects in production: clinical systems, " +
     "an AI-powered restaurant SaaS, and university exam simulators. " +
-    "Software development intern on Grupo Lucky's corporate ERP and ninth-semester Software Engineering student at the University of Guayaquil. " +
+    "Software development intern on Grupo Lucky's corporate ERP and final-semester (10th of 10) Software Engineering student at the University of Guayaquil. " +
     "I work with Python, React and Flutter, and I'm specializing in cybersecurity.",
   experiences: [
     {
@@ -165,17 +165,17 @@ const en: AboutContent = {
         "An attendance report that never finished loading moved to O(1) dictionary lookups instead of scanning rows × days × punches",
         "Took a purchasing log from demo to production (PHP + MySQL): order and invoice extraction with pdf.js in the browser and hand-made SVG charts",
         "In the new ERP (Angular 19): the applicant-to-employee-record flow and purchase request cancellation, with access control enforced in the data layer",
-        "Resolved 18 production incidents, each fix verified against the real database before calling it done",
+        "Resolved 30+ production incidents, each fix verified against the real database before calling it done",
       ],
       stack: [".NET", "C#", "Dapper", "SQL Server", "Angular", "TypeScript", "PHP", "MySQL"],
     },
     {
       company: "Facilito",
       role: "Co-founder · Fullstack Developer",
-      period: "Feb 2026 — present",
-      current: true,
+      period: "Feb 2026 — Nov 2026",
+      current: false,
       summary:
-        "Multitenant restaurant SaaS with integrated AI. Co-owner alongside my boss. In production.",
+        "Multitenant restaurant SaaS with integrated AI. Co-owner alongside my boss. Fully built, but never launched.",
       highlights: [
         "Backend in Django 5 + DRF + PostgreSQL with a multitenant architecture",
         "AI chat with Claude Haiku and voice order transcription with Whisper",
@@ -206,7 +206,7 @@ const en: AboutContent = {
       summary:
         "Led the development of SimuladorPreguntas and automated internal processes with scripts that cut hours of manual work down to minutes.",
       highlights: [
-        "Led frontend, backend, testing and VPS deployment of SimuladorPreguntas",
+        "Led frontend, backend, testing and VPS deployment of SimuladorPreguntas, used by incoming students to practice for the national admission exam (SENESCYT)",
         "Bulk renaming script: processed in 5 minutes what took a colleague a full afternoon per group (70+ files)",
         "DHCP network script: automated connectivity resets, removing the department's dependency on tech support",
       ],
@@ -219,7 +219,7 @@ const en: AboutContent = {
       degree: "Software Engineering",
       period: "2021 — present",
       current: true,
-      note: "9th semester",
+      note: "10th semester (of 10)",
     },
     {
       institution: "University of Guayaquil — FCMF",
