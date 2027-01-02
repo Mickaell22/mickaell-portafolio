@@ -17,7 +17,7 @@
   },
   "hero": {
     "available": "Abierto a oportunidades de trabajo",
-    "role": "Desarrollador Fullstack · Guayaquil, Ecuador",
+    "role": "Desarrollador Fullstack · Ecuador y remoto",
     "intro": "Construyo sistemas web y móviles completos — desde la API hasta la interfaz. Trabajo principalmente con <b>Python</b>, <b>React</b> y <b>Flutter</b>. Hoy soy pasante en el ERP de Grupo Lucky (<b>.NET</b> y <b>Angular</b>) y curso el décimo y último semestre de Ingeniería de Software en la Universidad de Guayaquil.",
     "viewProjects": "Ver proyectos",
     "aboutMe": "Sobre mí"
@@ -65,7 +65,7 @@
     "text": "Writeups y laboratorios de pentesting. Esta sección está en construcción."
   },
   "footer": {
-    "location": "Mickaell Morán · Guayaquil, Ecuador",
+    "location": "Mickaell Morán · Ecuador y remoto",
     "email": "Email",
     "classic": "Primera versión"
   },
@@ -80,11 +80,11 @@
   },
   "metadata": {
     "siteTitle": "Mickaell Morán — Desarrollador Fullstack",
-    "siteDescription": "Desarrollador fullstack freelance. Especializado en Python, React y Flutter. Guayaquil, Ecuador.",
+    "siteDescription": "Desarrollador fullstack freelance. Especializado en Python, React y Flutter. Trabajo en remoto desde Ecuador.",
     "projectsTitle": "Proyectos",
     "projectsDescription": "Proyectos de desarrollo fullstack, ciberseguridad y UX de Mickaell Morán.",
     "aboutTitle": "Sobre mí",
-    "aboutDescription": "Desarrollador fullstack freelance. Python, React, Flutter. Guayaquil, Ecuador.",
+    "aboutDescription": "Desarrollador fullstack freelance. Python, React, Flutter. Trabajo en remoto desde Ecuador.",
     "cyberTitle": "Ciberseguridad",
     "cyberDescription": "Writeups y laboratorios de pentesting de Mickaell Morán.",
     "classicTitle": "Primera versión"
@@ -100,7 +100,7 @@
     "failTitle": "Este equipo no pudo encender la tele",
     "failText": "Necesita WebGL, que aquí está apagado o no existe. El resto del sitio funciona igual.",
     "failLink": "Entrar a la primera versión",
-    "firstTitle": "Desarrollador fullstack en Guayaquil",
+    "firstTitle": "Desarrollador fullstack, web y móvil",
     "firstText": "Hoy trabajo en el ERP corporativo de Grupo Lucky. Cambia de canal para ver mis proyectos, o toca las cosas del escritorio.",
     "prevLabel": "Canal anterior",
     "nextLabel": "Canal siguiente",

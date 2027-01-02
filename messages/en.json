@@ -17,7 +17,7 @@
   },
   "hero": {
     "available": "Open to job opportunities",
-    "role": "Fullstack Developer · Guayaquil, Ecuador",
+    "role": "Fullstack Developer · Ecuador & remote",
     "intro": "I build complete web and mobile systems — from the API to the interface. I work mainly with <b>Python</b>, <b>React</b> and <b>Flutter</b>. I'm currently an intern on Grupo Lucky's ERP (<b>.NET</b> and <b>Angular</b>) and in my tenth and final semester of Software Engineering at the University of Guayaquil.",
     "viewProjects": "View projects",
     "aboutMe": "About me"
@@ -65,7 +65,7 @@
     "text": "Writeups and pentesting labs. This section is under construction."
   },
   "footer": {
-    "location": "Mickaell Morán · Guayaquil, Ecuador",
+    "location": "Mickaell Morán · Ecuador & remote",
     "email": "Email",
     "classic": "First version"
   },
@@ -80,11 +80,11 @@
   },
   "metadata": {
     "siteTitle": "Mickaell Morán — Fullstack Developer",
-    "siteDescription": "Freelance fullstack developer. Specialized in Python, React and Flutter. Guayaquil, Ecuador.",
+    "siteDescription": "Freelance fullstack developer. Specialized in Python, React and Flutter. Working remotely from Ecuador.",
     "projectsTitle": "Projects",
     "projectsDescription": "Fullstack development, cybersecurity and UX projects by Mickaell Morán.",
     "aboutTitle": "About",
-    "aboutDescription": "Freelance fullstack developer. Python, React, Flutter. Guayaquil, Ecuador.",
+    "aboutDescription": "Freelance fullstack developer. Python, React, Flutter. Working remotely from Ecuador.",
     "cyberTitle": "Cybersecurity",
     "cyberDescription": "Writeups and pentesting labs by Mickaell Morán.",
     "classicTitle": "First version"
@@ -100,7 +100,7 @@
     "failTitle": "This device couldn't turn on the TV",
     "failText": "It needs WebGL, which is off or missing here. The rest of the site works the same.",
     "failLink": "Open the first version",
-    "firstTitle": "Fullstack developer in Guayaquil",
+    "firstTitle": "Fullstack developer, web and mobile",
     "firstText": "I currently work on Grupo Lucky's corporate ERP. Change the channel to see my projects, or touch the things on the desk.",
     "prevLabel": "Previous channel",
     "nextLabel": "Next channel",

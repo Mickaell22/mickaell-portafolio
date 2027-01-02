@@ -89,7 +89,7 @@ export default function OgImage() {
               fontWeight: 500,
             }}
           >
-            Desarrollador Fullstack · Guayaquil, Ecuador
+            Desarrollador Fullstack · Ecuador y remoto
           </span>
 
           {/* Stack */}
