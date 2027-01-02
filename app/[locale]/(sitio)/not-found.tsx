@@ -5,7 +5,7 @@ export default function LocaleNotFound() {
   const t = useTranslations("notFound")
 
   return (
-    <main className="mx-auto flex max-w-5xl flex-1 flex-col items-center justify-center px-6 py-32 text-center">
+    <main className="cuarto items-center justify-center px-6 py-32 text-center">
       <p className="text-sm font-medium text-muted-foreground">{t("code")}</p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight">{t("title")}</h1>
       <p className="mt-4 text-muted-foreground">{t("text")}</p>

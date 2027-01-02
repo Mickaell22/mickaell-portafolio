@@ -142,3 +142,73 @@
   padding: 0;
   border-radius: 0;
 }
+
+/* Proyectos y Sobre mí son el mismo cuarto de la tele, con la luz encendida para leer */
+body:has(.cuarto) {
+  --font-geist-sans: var(--font-archivo);
+  --radius: 0.3rem;
+  --background: #efe6d2;
+  --foreground: #1c1a17;
+  --card: #f6efdf;
+  --card-foreground: #1c1a17;
+  --muted: #e0d4b9;
+  --muted-foreground: #574e3f;
+  --border: #1c1a1730;
+  --ring: #9a4a10;
+  --luz: #8f430c;
+  --tira: #1c1a170d;
+  font-family: var(--font-archivo), sans-serif;
+}
+.dark body:has(.cuarto) {
+  --background: #0c1413;
+  --foreground: #f3ead8;
+  --card: #131f1d;
+  --card-foreground: #f3ead8;
+  --muted: #1d2d2a;
+  --muted-foreground: #b3bcae;
+  --border: #f3ead826;
+  --ring: #ffb35c;
+  --luz: #ffb45c;
+  --tira: #6fb3c024;
+}
+body:has(.cuarto) ::selection {
+  background: var(--luz);
+  color: var(--background);
+}
+.cuarto {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+/* La misma luz de persiana que cae en la pared de la tele */
+.cuarto::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 460px;
+  z-index: -1;
+  background: repeating-linear-gradient(173deg, var(--tira) 0 18px, transparent 26px 44px);
+  mask-image: linear-gradient(100deg, transparent 20%, #000 60%), linear-gradient(#000, transparent);
+  mask-composite: intersect;
+}
+.cuarto h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-stretch: 112%;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* Fundido al entrar y salir de la tele: son cargas completas de página */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

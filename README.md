@@ -259,7 +259,8 @@ app/
 ├── [locale]/             # rutas por idioma (es | en)
 │   ├── (tele)/           # portada 3D, con su propio layout raíz
 │   └── (sitio)/          # el resto, con Tailwind y temas
-│       ├── (main)/       # navbar/footer: classic, projects, about, cyber
+│       ├── (clasico)/    # /clasico, con el aspecto original
+│       ├── (main)/       # projects, about, cyber: letra y colores de la tele (.cuarto)
 │       └── cv/           # CV en pantalla (botón al PDF del idioma activo)
 ├── api/mensajes/         # buzón público: dejar y leer mensajes aprobados
 └── api/buzon/            # panel privado para aprobarlos

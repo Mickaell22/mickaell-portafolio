@@ -473,3 +473,14 @@ body:not(.juego) .de-juego {
     font-size: 12vh;
   }
 }
+/* Fundido al entrar y salir de la tele: son cargas completas de página */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

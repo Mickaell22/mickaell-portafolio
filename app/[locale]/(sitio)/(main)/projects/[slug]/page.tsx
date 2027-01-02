@@ -70,7 +70,7 @@ export default async function ProjectPage({ params }: Props) {
         <span className="text-xs text-muted-foreground">
           {tAreas(project.area)} · {project.role}
         </span>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
+        <h1 className="mt-3 font-bold text-foreground">
           {project.title}
         </h1>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
@@ -124,7 +124,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <hr className="mb-10 border-border/50" />
 
-      <div className="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-foreground prose-a:underline-offset-4 prose-code:rounded prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm prose-code:before:content-none prose-code:after:content-none prose-pre:bg-muted prose-pre:border prose-pre:border-border">
+      <div className="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-foreground prose-a:decoration-[var(--luz)] prose-a:underline-offset-4 prose-code:rounded prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm prose-code:before:content-none prose-code:after:content-none prose-pre:bg-muted prose-pre:border prose-pre:border-border">
         <MDXRemote source={project.content} />
       </div>
     </div>

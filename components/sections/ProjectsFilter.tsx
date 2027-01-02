@@ -12,9 +12,11 @@ const filters: Filter[] = ["all", "fullstack", "cyber", "ux"]
 
 interface ProjectsFilterProps {
   projects: Project[]
+  // How many of the first projects get a bigger card while nothing is filtered
+  lead: number
 }
 
-export function ProjectsFilter({ projects }: ProjectsFilterProps) {
+export function ProjectsFilter({ projects, lead }: ProjectsFilterProps) {
   const t = useTranslations("projects")
   const [active, setActive] = useState<Filter>("all")
 
@@ -32,8 +34,9 @@ export function ProjectsFilter({ projects }: ProjectsFilterProps) {
           <button
             key={value}
             onClick={() => setActive(value)}
+            aria-pressed={active === value}
             className={cn(
-              "rounded-full border px-4 py-1.5 text-sm transition-colors",
+              "rounded-md border px-4 py-2 text-sm transition-colors",
               active === value
                 ? "border-foreground bg-foreground text-background"
                 : "border-border text-muted-foreground hover:border-foreground/50 hover:text-foreground"
@@ -47,9 +50,13 @@ export function ProjectsFilter({ projects }: ProjectsFilterProps) {
       {filtered.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("empty")}</p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {filtered.map((project, i) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              className={active === "all" && i < lead ? "lg:col-span-3" : "lg:col-span-2"}
+            />
           ))}
         </div>
       )}

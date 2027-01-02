@@ -33,7 +33,7 @@ export default async function AboutPage({
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">
-      <header className="mb-16 flex items-start gap-6">
+      <header className="mb-16 flex flex-col items-start gap-6 sm:flex-row">
         <Image
           src="/mickaell.png"
           alt="Mickaell Morán"
@@ -42,7 +42,7 @@ export default async function AboutPage({
           className="rounded-full object-cover object-top shrink-0"
         />
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Mickaell Morán</h1>
+          <h1 className="font-bold">Mickaell Morán</h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
             {bio}
           </p>
@@ -50,7 +50,7 @@ export default async function AboutPage({
       </header>
 
       <section className="mb-16">
-        <h2 className="mb-8 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+        <h2 className="mb-6 text-2xl font-bold tracking-tight">
           {t("experience")}
         </h2>
         <div className="space-y-10">
@@ -76,7 +76,7 @@ export default async function AboutPage({
               <ul className="mt-3 space-y-1.5">
                 {exp.highlights.map((h) => (
                   <li key={h} className="flex gap-2 text-sm text-muted-foreground">
-                    <span className="shrink-0">—</span>
+                    <span className="shrink-0 text-[var(--luz)]">•</span>
                     <span>{h}</span>
                   </li>
                 ))}
@@ -97,7 +97,7 @@ export default async function AboutPage({
       </section>
 
       <section className="mb-16">
-        <h2 className="mb-8 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+        <h2 className="mb-6 text-2xl font-bold tracking-tight">
           {t("education")}
         </h2>
         <div className="space-y-6">
@@ -117,7 +117,7 @@ export default async function AboutPage({
       </section>
 
       <section>
-        <h2 className="mb-8 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+        <h2 className="mb-6 text-2xl font-bold tracking-tight">
           {t("skills")}
         </h2>
         <div className="space-y-4">
