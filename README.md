@@ -16,7 +16,7 @@
 
 **15 proyectos documentados como case studies en MDX**<br/>
 **CV en PDF formato Harvard, uno por idioma**<br/>
-**100 % estático: sin backend, sin base de datos**
+**Portada 3D en Three.js: un televisor con canales, juegos y secretos**
 
 <br/>
 
@@ -64,7 +64,7 @@
 
 Portafolio personal de **Mickaell Morán**, desarrollador fullstack freelance y estudiante de Ingeniería de Software en la Universidad de Guayaquil (décimo y último semestre). Trabajo principalmente con **Python**, **React** y **Flutter**.
 
-El sitio está hecho con Next.js App Router. El contenido vive en MDX versionado en git, todo está en español e inglés y el CV se descarga en PDF en cada idioma. No hay backend ni base de datos: se prerenderiza y se sirve estático.
+El sitio está hecho con Next.js App Router. El contenido vive en MDX versionado en git, todo está en español e inglés y el CV se descarga en PDF en cada idioma. La portada es un escritorio 3D con un televisor: cada canal es un proyecto. El único backend es el buzón de mensajes, con SQLite. La primera versión del portafolio sigue abierta en `/clasico`.
 
 | Área | Estado |
 | --- | --- |
@@ -165,12 +165,14 @@ Además: **Surco** (reproductor de música para Android con voz offline), **Mick
 
 ## Características
 
+- **Portada 3D.** `lib/tele/` arma la escena con Three.js. Baja unos 5 MB, baja la resolución si el equipo no da 40 cuadros por segundo y limita el ritmo en reposo. Sin WebGL ofrece la primera versión. El sonido es sintetizado (`lib/tele/sonido.js`), empieza con el primer clic y se apaga desde la cabecera.
+- **Buzón con moderación.** Los mensajes llegan como pendientes y solo se ven los aprobados desde el panel privado `/api/buzon`.
 - **Bilingüe de verdad.** UI, contenido, metadata y CV en español e inglés, con rutas localizadas y selector ES/EN.
 - **Contenido como código.** Los proyectos son MDX con frontmatter y se renderizan en el servidor con `next-mdx-remote/rsc`. Si falta una traducción, se usa el español.
 - **CV generado desde una sola fuente.** `lib/cv/content.ts` alimenta tanto la vista HTML como los PDF.
 - **Tema claro/oscuro** con `next-themes` (oscuro por defecto).
 - **SEO completo:** Open Graph y Twitter Card, OG image dinámica con `next/og`, `sitemap.xml` y `robots.txt`.
-- **Estático y liviano:** las páginas se prerenderizan en build y salen en una imagen Docker `standalone`.
+- **Liviano para el servidor:** el 3D lo dibuja el navegador y todo sale en una imagen Docker `standalone`.
 
 ---
 
@@ -182,8 +184,10 @@ Además: **Surco** (reproductor de música para Android con voz offline), **Mick
 | Lenguaje | TypeScript |
 | Estilos | Tailwind CSS v4 + shadcn/ui |
 | i18n | next-intl (español + inglés, rutas localizadas) |
+| Portada 3D | Three.js |
+| Buzón | SQLite (`node:sqlite`) |
 | Contenido | MDX + next-mdx-remote + gray-matter |
-| CV PDF | @react-pdf/renderer (un PDF por idioma) |
+| CV | PDF de ApplyJob + `lib/cv/{es,en}.json` |
 | Temas | next-themes |
 | Deploy | Docker (multi-stage, standalone) + Railway |
 
@@ -191,7 +195,7 @@ Además: **Surco** (reproductor de música para Android con voz offline), **Mick
 
 ## Desarrollo local
 
-Requiere **Node 20**.
+Requiere **Node 24**.
 
 ```bash
 git clone https://github.com/Mickaell22/mickaell-portafolio.git
@@ -208,15 +212,22 @@ Abre [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Build de producción |
 | `npm run start` | Servidor de producción |
 | `npm run lint` | Linter |
-| `npm run generate:cv` | Regenera `public/CV_es.pdf` y `public/CV_en.pdf` |
+| `npm run check:tele` | Prueba las reglas del juego y que no falten frases en inglés |
+
+Variables de entorno, todas opcionales (plantilla en `.env.example`):
+
+| Variable | Para qué |
+| --- | --- |
+| `BUZON_DB` | Ruta del archivo SQLite del buzón. Sin ella el buzón avisa que está cerrado |
+| `BUZON_CLAVE` | Clave del panel `/api/buzon`, mínimo 16 caracteres. Sin ella el panel responde 404 |
 
 ---
 
 ## El CV en PDF
 
-El PDF **no se genera en runtime**. `npm run generate:cv` (`scripts/generate-cv.tsx` + `lib/cv/CvDocument.tsx`) escribe `public/CV_es.pdf` y `public/CV_en.pdf`, y `/cv` enlaza a esos archivos estáticos.
+El PDF **no se genera aquí**: `public/CV_es.pdf` y `public/CV_en.pdf` son el CV general de [ApplyJob](https://github.com/Mickaell22/ApplyJob) (`profile/generate_cv.py`), el mismo que va en las postulaciones. `/cv` muestra el mismo texto desde `lib/cv/es.json` y `lib/cv/en.json`.
 
-> Después de editar `lib/cv/content.ts`, corre `npm run generate:cv` y commitea los dos PDF.
+> Si cambia el CV, actualiza los dos PDF y los dos JSON juntos para que digan lo mismo.
 
 El formato es Harvard, en una columna y pensado para que lo lean bien los ATS.
 
@@ -231,10 +242,11 @@ El español es el idioma por defecto y usa rutas limpias. El inglés va bajo `/e
 | `/` | `/en` |
 | `/proyectos` | `/en/projects` |
 | `/sobre-mi` | `/en/about` |
+| `/clasico` | `/en/classic` |
 | `/cyber` | `/en/cyber` |
 | `/cv` | `/en/cv` |
 
-- Los textos de UI viven en `messages/es.json` y `messages/en.json`.
+- Los textos de UI viven en `messages/es.json` y `messages/en.json`; los de la escena 3D están en el código en español y su inglés en `lib/tele/en.json`.
 - Los datos del *about* (bio, experiencia, educación, skills) están en `lib/content/about.ts`.
 - Los proyectos MDX tienen una versión por idioma en `content/projects/{es,en}/`.
 
@@ -245,12 +257,12 @@ El español es el idioma por defecto y usa rutas limpias. El inglés va bajo `/e
 ```
 app/
 ├── [locale]/             # rutas por idioma (es | en)
-│   ├── (main)/           # layout con navbar/footer
-│   │   ├── page.tsx      # home
-│   │   ├── projects/     # listado + detalle [slug]
-│   │   ├── about/        # experiencia, educación, skills
-│   │   └── cyber/        # writeups (próximamente)
-│   └── cv/               # CV en pantalla (botón al PDF del idioma activo)
+│   ├── (tele)/           # portada 3D, con su propio layout raíz
+│   └── (sitio)/          # el resto, con Tailwind y temas
+│       ├── (main)/       # navbar/footer: classic, projects, about, cyber
+│       └── cv/           # CV en pantalla (botón al PDF del idioma activo)
+├── api/mensajes/         # buzón público: dejar y leer mensajes aprobados
+└── api/buzon/            # panel privado para aprobarlos
 i18n/                     # routing, navigation y request config de next-intl
 middleware.ts             # detección/redirección de idioma
 components/
@@ -259,13 +271,15 @@ components/
 ├── sections/             # hero, proyectos destacados, filtros
 └── content/              # tarjeta de proyecto, mdx renderer
 lib/
+├── tele/                 # escena 3D: tele, objetos, ocarina, luna, juego del cartucho
+├── buzon.ts              # base de datos y límites del buzón
 ├── content/              # loaders de proyectos y datos del about (bilingüe)
-└── cv/                   # contenido del CV (bilingüe) + documento PDF
+└── cv/                   # contenido del CV (bilingüe)
 content/
 └── projects/{es,en}/     # case studies en MDX por idioma
 messages/                 # traducciones de UI (es.json, en.json)
 scripts/
-└── generate-cv.tsx       # genera public/CV_es.pdf y public/CV_en.pdf
+└── check-tele.mjs        # prueba el juego y las frases en inglés
 public/                   # assets estáticos + CV_es.pdf / CV_en.pdf
 docs/screenshots/         # capturas y título animado de este README
 ```
@@ -274,7 +288,9 @@ docs/screenshots/         # capturas y título animado de este README
 
 ## Deploy
 
-Se despliega en **Railway** a partir del `Dockerfile` (`node:20-alpine`, multi-stage, output `standalone`). `railway.toml` fija `builder = "dockerfile"`.
+Se despliega en **Railway** a partir del `Dockerfile` (`node:24-alpine`, multi-stage, output `standalone`). `railway.toml` fija `builder = "dockerfile"`.
+
+Para abrir el buzón: crear un volumen en el servicio, apuntar `BUZON_DB` a un archivo dentro de él y definir `BUZON_CLAVE`.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: qr-shield
 area: cyber
-description: Motor de detección de QR maliciosos para prevenir ataques de quishing. API en FastAPI que puntúa una URL con heurísticas estáticas — punycode, TLDs de abuso, acortadores, IP literal — antes de que alguien la abra.
+description: Motor de detección de QR maliciosos para prevenir ataques de quishing. Sigue las redirecciones hasta el destino real y lo analiza con heurísticas, caché y la lista de URLhaus antes de que alguien lo abra.
 stack: ["Python", "FastAPI", "Pydantic", "pytest"]
 github: "https://github.com/Mickaell22/qr-shield"
 demo: ""
@@ -15,7 +15,7 @@ role: Proyecto propio
 
 El **quishing** (QR phishing) es un vector de ataque creciente: códigos QR en restaurantes, carteles y correos que redirigen a sitios maliciosos. El usuario escanea sin verificar a dónde va, porque un QR no se puede leer a simple vista. qr-shield analiza esa URL antes de abrirla.
 
-Es mi proyecto de tesis. Está **en desarrollo (`v0.1.0-dev`)**: lo que existe hoy es el motor de detección.
+Es mi proyecto de tesis. Está **en desarrollo (`v0.3.1`)**: lo que existe hoy es el motor de detección.
 
 ## Qué hace hoy
 
@@ -31,6 +31,8 @@ La capa L1 son heurísticas estáticas, cada una con su peso:
 
 Los aciertos se suman y el resultado se traduce a un veredicto. Todo con cobertura de tests.
 
+Antes de puntuar, el motor **sigue la cadena de redirecciones** hasta la URL final. Después de L1 vienen dos capas más: una **caché (L2)** y una copia local de la lista de sitios maliciosos de **URLhaus (L3)**.
+
 ## Decisiones que tomé a conciencia
 
 Las listas de acortadores y de TLDs son **estáticas y curadas a mano**, no un feed externo. Es una decisión, no un olvido: para el alcance de la tesis una lista corta y explicable vale más que una fuente que hay que mantener viva, y está documentada en el código junto a su camino de actualización.
@@ -39,4 +41,4 @@ También dejé fuera a propósito los ccTLD de países grandes de la lista de so
 
 ## Lo que falta
 
-El diseño contempla capas L1–L5 — reputación de dominios, análisis de contenido, cliente de escaneo — que hoy son **roadmap**, no código. Prefiero decirlo así: el motor de heurísticas funciona y está testeado; el resto todavía no existe.
+Las capas L4 y L5, la extensión de Chromium y la app Android son **roadmap**, todavía no código.

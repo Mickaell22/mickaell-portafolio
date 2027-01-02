@@ -1,7 +1,7 @@
 ---
 title: qr-shield
 area: cyber
-description: Malicious QR detection engine to prevent quishing attacks. A FastAPI service that scores a URL with static heuristics — punycode, abuse-prone TLDs, shorteners, literal IPs — before anyone opens it.
+description: Malicious QR detection engine to prevent quishing attacks. It follows redirects to the real destination and checks it with heuristics, a cache and the URLhaus list before anyone opens it.
 stack: ["Python", "FastAPI", "Pydantic", "pytest"]
 github: "https://github.com/Mickaell22/qr-shield"
 demo: ""
@@ -15,7 +15,7 @@ role: Personal project
 
 **Quishing** (QR phishing) is a growing attack vector: QR codes in restaurants, signs and emails that redirect to malicious sites. Users scan without checking where they're going, because a QR code can't be read at a glance. qr-shield analyzes that URL before it opens.
 
-This is my thesis project. It is **in development (`v0.1.0-dev`)**: what exists today is the detection engine.
+This is my thesis project. It is **in development (`v0.3.1`)**: what exists today is the detection engine.
 
 ## What it does today
 
@@ -31,6 +31,8 @@ The L1 layer is static heuristics, each with its own weight:
 
 Hits are summed and the result maps to a verdict. All of it under test coverage.
 
+Before scoring, the engine **follows the redirect chain** to the final URL. Two more layers come after L1: a **cache (L2)** and a local copy of the **URLhaus (L3)** list of malicious sites.
+
 ## Deliberate decisions
 
 The shortener and TLD lists are **static and hand-curated**, not an external feed. That's a decision, not an oversight: for the scope of a thesis, a short explainable list is worth more than a source someone has to keep alive — and it's documented in the code along with its upgrade path.
@@ -39,4 +41,4 @@ I also deliberately left large-country ccTLDs out of the suspicious list: the vo
 
 ## What's missing
 
-The design lays out L1–L5 layers — domain reputation, content analysis, a scanning client — which today are **roadmap, not code**. I'd rather put it plainly: the heuristics engine works and is tested; the rest doesn't exist yet.
+Layers L4 and L5, the Chromium extension and the Android app are **roadmap**, not code yet.

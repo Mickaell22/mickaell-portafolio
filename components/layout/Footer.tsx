@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Link as LocaleLink } from "@/i18n/navigation"
 import { Mail } from "lucide-react"
 import { useTranslations } from "next-intl"
 
@@ -39,7 +40,13 @@ export function Footer() {
     <footer className="mt-auto border-t border-border/50">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
         <p className="text-xs text-muted-foreground">
-          {t("location")}
+          {t("location")} ·{" "}
+          <LocaleLink
+            href="/classic"
+            className="transition-colors hover:text-foreground"
+          >
+            {t("classic")}
+          </LocaleLink>
         </p>
         <ul className="flex items-center gap-5">
           {socials.map(({ href, label, icon }) => (

@@ -32,8 +32,8 @@ interface AboutContent {
 
 const es: AboutContent = {
   bio:
-    "Desarrollador fullstack freelance con proyectos reales en producción: sistemas clínicos, " +
-    "SaaS gastronómico con IA, simuladores de examen universitarios. " +
+    "Desarrollador fullstack freelance con proyectos reales en producción: un sistema clínico, " +
+    "un facturador propio y un simulador de exámenes universitario. " +
     "Pasante de desarrollo en el ERP corporativo de Grupo Lucky y estudiante de 10mo (último) semestre de Ingeniería de Software en la Universidad de Guayaquil. " +
     "Trabajo con Python, React y Flutter, y me estoy especializando en ciberseguridad.",
   experiences: [
@@ -148,8 +148,8 @@ const es: AboutContent = {
 
 const en: AboutContent = {
   bio:
-    "Freelance fullstack developer with real projects in production: clinical systems, " +
-    "an AI-powered restaurant SaaS, and university exam simulators. " +
+    "Freelance fullstack developer with real projects in production: a clinical system, " +
+    "my own invoicing tool, and a university exam simulator. " +
     "Software development intern on Grupo Lucky's corporate ERP and final-semester (10th of 10) Software Engineering student at the University of Guayaquil. " +
     "I work with Python, React and Flutter, and I'm specializing in cybersecurity.",
   experiences: [

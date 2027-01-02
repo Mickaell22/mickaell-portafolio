@@ -16,9 +16,9 @@
     "english": "English"
   },
   "hero": {
-    "available": "Available for projects",
+    "available": "Open to job opportunities",
     "role": "Fullstack Developer · Guayaquil, Ecuador",
-    "intro": "I build complete web and mobile systems — from the API to the interface. I work mainly with <b>Python</b>, <b>React</b> and <b>Flutter</b>. Software Engineering student at the University of Guayaquil, ninth semester.",
+    "intro": "I build complete web and mobile systems — from the API to the interface. I work mainly with <b>Python</b>, <b>React</b> and <b>Flutter</b>. I'm currently an intern on Grupo Lucky's ERP (<b>.NET</b> and <b>Angular</b>) and in my tenth and final semester of Software Engineering at the University of Guayaquil.",
     "viewProjects": "View projects",
     "aboutMe": "About me"
   },
@@ -36,7 +36,6 @@
     "title": "Projects",
     "count": "{count} projects — real systems, my own tools and freelance work.",
     "empty": "No projects in this area yet.",
-    "comingSoon": "coming soon",
     "filters": {
       "all": "All",
       "fullstack": "Fullstack",
@@ -67,7 +66,8 @@
   },
   "footer": {
     "location": "Mickaell Morán · Guayaquil, Ecuador",
-    "email": "Email"
+    "email": "Email",
+    "classic": "First version"
   },
   "cv": {
     "download": "Download PDF"
@@ -86,6 +86,43 @@
     "aboutTitle": "About",
     "aboutDescription": "Freelance fullstack developer. Python, React, Flutter. Guayaquil, Ecuador.",
     "cyberTitle": "Cybersecurity",
-    "cyberDescription": "Writeups and pentesting labs by Mickaell Morán."
+    "cyberDescription": "Writeups and pentesting labs by Mickaell Morán.",
+    "classicTitle": "First version"
+  },
+  "tele": {
+    "projects": "Projects",
+    "experience": "Experience",
+    "mailbox": "Mailbox",
+    "contact": "Contact",
+    "switch": "ES",
+    "switchLabel": "View in Spanish",
+    "loading": "Turning on the TV",
+    "failTitle": "This device couldn't turn on the TV",
+    "failText": "It needs WebGL, which is off or missing here. The rest of the site works the same.",
+    "failLink": "Open the first version",
+    "firstTitle": "Fullstack developer in Guayaquil",
+    "firstText": "I currently work on Grupo Lucky's corporate ERP. Change the channel to see my projects, or touch the things on the desk.",
+    "prevLabel": "Previous channel",
+    "nextLabel": "Next channel",
+    "prev": "Channel −",
+    "next": "Channel +",
+    "cv": "Download CV",
+    "arrowsLabel": "Arrows for the ocarina and the game",
+    "left": "Left",
+    "up": "Up",
+    "down": "Down",
+    "right": "Right",
+    "putAway": "Put ocarina away",
+    "exitGame": "Exit game",
+    "glassesOff": "Take off the glasses",
+    "sound": "Sound",
+    "swipe": "Swipe to see the desk",
+    "close": "Close",
+    "boxTitle": "Leave me a message",
+    "boxText": "I read it first, then I publish it here.",
+    "name": "Name",
+    "message": "Message",
+    "send": "Send message",
+    "boxList": "What people left"
   }
 }

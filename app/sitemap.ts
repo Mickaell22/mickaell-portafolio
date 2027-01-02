@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", "/en", { changeFrequency: "monthly", priority: 1 }),
     entry("/proyectos", "/en/projects", { changeFrequency: "monthly", priority: 0.8 }),
     entry("/sobre-mi", "/en/about", { changeFrequency: "yearly", priority: 0.6 }),
-    entry("/cyber", "/en/cyber", { changeFrequency: "monthly", priority: 0.5 }),
+    entry("/clasico", "/en/classic", { changeFrequency: "yearly", priority: 0.3 }),
     ...projects,
   ]
 }

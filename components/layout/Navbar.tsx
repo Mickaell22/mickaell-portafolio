@@ -12,7 +12,6 @@ const links = [
   { href: "/", key: "home" },
   { href: "/projects", key: "projects" },
   { href: "/about", key: "about" },
-  { href: "/cyber", key: "cyber" },
 ] as const
 
 export function Navbar() {

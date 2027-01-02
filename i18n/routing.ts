@@ -20,6 +20,10 @@ export const routing = defineRouting({
       es: "/sobre-mi",
       en: "/about",
     },
+    "/classic": {
+      es: "/clasico",
+      en: "/classic",
+    },
     "/cyber": "/cyber",
     "/cv": "/cv",
   },

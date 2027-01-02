@@ -1,0 +1,179 @@
+{
+  "name": "Mickael Adrian Moran Vera",
+  "contacts": [
+    "Guayaquil, Ecuador",
+    "mickaelmoranvera03@gmail.com",
+    "+593 98 377 7036",
+    "linkedin.com/in/mickaell-moran-vera-ba421a2a3",
+    "github.com/Mickaell22",
+    "mickaell.novamicktools.com"
+  ],
+  "labels": {
+    "profile": "Perfil",
+    "experience": "Experiencia",
+    "education": "Educación",
+    "projects": "Proyectos",
+    "skills": "Habilidades"
+  },
+  "profile": "Desarrollador fullstack con sistemas en producción para clientes reales en Ecuador (gestión clínica y facturación) y herramientas de IA propias (servidor MCP con búsqueda semántica). Trabajo con Python (Django, FastAPI) y React, con pruebas automatizadas y CI/CD. Actualmente pasante en el ERP corporativo de Grupo Lucky con .NET, Angular y SQL Server.",
+  "experiences": [
+    {
+      "company": "Grupo Lucky",
+      "location": "Guayaquil, Ecuador",
+      "bullets": [
+        "Construí de cero el calculador de décimos tercero y cuarto del ERP corporativo: stored procedures en SQL Server, API .NET en 4 capas con Dapper y pantalla Angular, con el CSV oficial del Ministerio del Trabajo y cierre de período.",
+        "Llevé un reporte de asistencia que no terminaba de cargar a búsquedas O(1) por diccionario, y una bitácora de compras de demo a producción (PHP + MySQL, extracción de PDF con pdf.js).",
+        "Resolví más de 30 incidencias de producción en RRHH, compras, finanzas y costos, entre el ERP heredado y el nuevo en Angular 19, verificando cada fix contra la base real."
+      ],
+      "role": "Pasante de Desarrollo de Software",
+      "period": "Ago. 2026 – presente"
+    },
+    {
+      "company": "Facilito",
+      "location": "Guayaquil, Ecuador",
+      "bullets": [
+        "Desarrollé backend con Django 5 + DRF + PostgreSQL para plataforma SaaS multitenancy del sector gastronómico.",
+        "Integré asistente IA con Claude (Anthropic) para consultas de inventario, gestión de pedidos y reportes automáticos.",
+        "Construí app móvil con Flutter + Riverpod que consume la API REST con dio y almacenamiento seguro de sesión.",
+        "Diseñé multitenancy por queryset: manager for_tenant() sobre modelo base abstracto que fuerza el aislamiento de datos antes de llegar al ViewSet."
+      ],
+      "role": "Co-fundador & Desarrollador Fullstack",
+      "period": "Feb. 2026 – Nov. 2026"
+    },
+    {
+      "company": "Freelance",
+      "location": "Guayaquil, Ecuador",
+      "bullets": [
+        "Desarrollé sistema de gestión clínica Tía Glenda (React + MUI + Flask + PostgreSQL, ~130 componentes) en producción, que reemplazó el registro a mano de la clínica; RBAC de 3 roles y 23 suites de tests.",
+        "Construí plataforma de pedidos con FastAPI + SQLAlchemy + Alembic, en producción en novamicktools.com.",
+        "Implementé la integración con el SRI de Ecuador para un e-commerce: generación del XML, clave de acceso de 49 dígitos y envío de sobres SOAP a recepción y autorización (ambiente de pruebas).",
+        "Implementé SimuladorPreguntas universitario (React + Express 5 + PostgreSQL) con roles diferenciados, medidas anti-trampa y despliegue en Docker multi-stage con usuario no-root y nginx.",
+        "Desarrollé Taller App: gestión para un taller de reparación de celulares (Express + Sequelize + PDFKit + React), con 5 suites de tests Jest + Supertest."
+      ],
+      "role": "Desarrollador Fullstack",
+      "period": "Jul. 2025 – presente"
+    },
+    {
+      "company": "Área de Nivelación — Universidad de Guayaquil",
+      "location": "Guayaquil, Ecuador",
+      "bullets": [
+        "Lideré el desarrollo frontend, backend, pruebas y deploy del SimuladorPreguntas, con el que los estudiantes que ingresan a la universidad practican para el examen de admisión de la SENESCYT.",
+        "Automaticé procesos internos de registro y generación de reportes mediante scripts Python."
+      ],
+      "role": "Practicante de Desarrollo de Software",
+      "period": "Feb. 2026 – Jul. 2026"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidad de Guayaquil",
+      "location": "Guayaquil, Ecuador",
+      "degree": "Ingeniería en Software — 10mo semestre (de 10)",
+      "period": "2021 – presente",
+      "note": "Promedio académico: 9.01 / 10 (escala 0–10, aprobación desde 7)"
+    },
+    {
+      "institution": "Universidad de Guayaquil — FCMF",
+      "location": "Guayaquil, Ecuador",
+      "degree": "Tech Lab: Servidor Web Local con GNU/Linux (40 horas)",
+      "period": "Ago. 2026",
+      "note": "Ubuntu Server sobre VM, SSH, UFW, permisos y stack LAMP (Apache, PHP, MariaDB)"
+    },
+    {
+      "institution": "Google / Coursera",
+      "location": "En línea",
+      "degree": "Certificado Profesional de Ciberseguridad",
+      "period": "2026 – en progreso"
+    },
+    {
+      "institution": "Google / Coursera",
+      "location": "En línea",
+      "degree": "Certificado Profesional de UX Design",
+      "period": "2026 – en progreso"
+    },
+    {
+      "institution": "Academia de Ciberseguridad Hacker Mentor",
+      "location": "En línea",
+      "degree": "Curso de Ethical Hacking — Red Team (8 horas)",
+      "period": "2023"
+    }
+  ],
+  "projects": [
+    {
+      "name": "MickHub",
+      "link": "github.com/Mickaell22/MickHub",
+      "bullets": [
+        "Construí un cliente de git de escritorio (Windows y Linux) que reemplaza a GitHub Desktop en mi trabajo diario: cuentas de GitHub y Azure DevOps a la vez, grupos de cambios por bloque y cambios locales protegidos con skip-worktree.",
+        "Agregué resúmenes de commits con un LLM detrás de una API propia (FastAPI + PostgreSQL), cacheados por hash para pagar cada commit una sola vez; ~15.000 líneas de Dart con 77 tests y releases verificados por SHA256."
+      ],
+      "tagline": "Cliente de git de escritorio con resúmenes por IA",
+      "stack": "Flutter · Dart · FastAPI · PostgreSQL"
+    },
+    {
+      "name": "mcp-context-server",
+      "link": "github.com/Mickaell22/mcp-context-server",
+      "bullets": [
+        "Construí un servidor MCP que indexa repos y responde con los fragmentos relevantes: embeddings con sentence-transformers en ChromaDB (HNSW, coseno), búsqueda híbrida semántica + léxica y chunking por AST.",
+        "13 tools (consulta, auditoría de código, reindexado incremental); en una consulta real bajó de ~12.100 a ~770 tokens el contexto que recibe Claude Code. Lo uso a diario en mis proyectos."
+      ],
+      "tagline": "Memoria de código para Claude Code (RAG)",
+      "stack": "Python · MCP · ChromaDB · PostgreSQL"
+    },
+    {
+      "name": "RestoVentas",
+      "link": "github.com/Mickaell22/restoventas-backend",
+      "bullets": [
+        "Construí backend NestJS 11 con TypeORM y migraciones, autenticación Passport-JWT con guards y DTOs validados con class-validator.",
+        "Desarrollé app React Native + Expo con Zustand para el estado global y captura de audio para tomar pedidos hablados.",
+        "Implementé parseo de pedidos en lenguaje natural con LLM + STT, saneando la salida del modelo contra el catálogo real de productos para no confiar en ella a ciegas."
+      ],
+      "tagline": "App de ventas para restaurante con pedidos por voz",
+      "stack": "NestJS · TypeORM · React Native · IA"
+    },
+    {
+      "name": "ApplyJob",
+      "link": "github.com/Mickaell22/ApplyJob",
+      "bullets": [
+        "Construí agregación de 13 fuentes heterogéneas (APIs JSON, RSS y HTML) normalizadas a un esquema común, con Playwright headless para las que requieren render JS.",
+        "Implementé el matching contra el perfil y la generación de texto con LLMs; reordenar el prompt dejó el 75% constante y cacheable como prefijo, y un test de regresión cubre la extracción del stack."
+      ],
+      "tagline": "Pipeline de agregación y matching de ofertas con LLMs",
+      "stack": "Python · Playwright · LLMs"
+    }
+  ],
+  "skills": [
+    [
+      "Backend",
+      "Python, Django/DRF, FastAPI, Flask, Node.js, Express, NestJS, .NET, C#, Dapper, Java, PHP"
+    ],
+    [
+      "Frontend",
+      "React, Next.js, Angular, TypeScript, Tailwind CSS, Vite, Material UI, Zustand, Redux Toolkit"
+    ],
+    [
+      "Móvil y escritorio",
+      "Flutter (Android y escritorio), Dart, Riverpod, React Native, Expo, Kotlin"
+    ],
+    [
+      "Bases de datos",
+      "PostgreSQL, SQL Server, MySQL, SQLAlchemy/Alembic, TypeORM, Prisma, Sequelize, Firebase, SQLite"
+    ],
+    [
+      "Testing",
+      "pytest, Jest, Vitest, Testing Library, Supertest, JUnit + Mockito"
+    ],
+    [
+      "DevOps",
+      "Git, Azure DevOps (Repos), Docker (multi-stage), CI/CD con GitHub Actions, Linux, VPS (Railway), nginx"
+    ],
+    [
+      "Ciberseguridad",
+      "Kali Linux, Nmap, Wireshark, fundamentos de ethical hacking"
+    ],
+    [
+      "Idiomas",
+      "Español (nativo), Inglés (B2 — lectura, escritura técnica y conversacional)"
+    ]
+  ],
+  "pdfFile": "CV_es.pdf"
+}

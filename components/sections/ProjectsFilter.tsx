@@ -21,33 +21,27 @@ export function ProjectsFilter({ projects }: ProjectsFilterProps) {
   const filtered =
     active === "all" ? projects : projects.filter((p) => p.area === active)
 
-  const hasUx = projects.some((p) => p.area === "ux")
+  const visible = filters.filter(
+    (f) => f === "all" || projects.some((p) => p.area === f)
+  )
 
   return (
     <div>
       <div className="mb-8 flex flex-wrap gap-2">
-        {filters.map((value) => {
-          const disabled = value === "ux" && !hasUx
-          return (
-            <button
-              key={value}
-              onClick={() => !disabled && setActive(value)}
-              disabled={disabled}
-              className={cn(
-                "rounded-full border px-4 py-1.5 text-sm transition-colors",
-                active === value
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border text-muted-foreground hover:border-foreground/50 hover:text-foreground",
-                disabled && "cursor-not-allowed opacity-40"
-              )}
-            >
-              {t(`filters.${value}`)}
-              {disabled && (
-                <span className="ml-1.5 text-xs opacity-60">{t("comingSoon")}</span>
-              )}
-            </button>
-          )
-        })}
+        {visible.map((value) => (
+          <button
+            key={value}
+            onClick={() => setActive(value)}
+            className={cn(
+              "rounded-full border px-4 py-1.5 text-sm transition-colors",
+              active === value
+                ? "border-foreground bg-foreground text-background"
+                : "border-border text-muted-foreground hover:border-foreground/50 hover:text-foreground"
+            )}
+          >
+            {t(`filters.${value}`)}
+          </button>
+        ))}
       </div>
 
       {filtered.length === 0 ? (

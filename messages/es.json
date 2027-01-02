@@ -16,9 +16,9 @@
     "english": "Inglés"
   },
   "hero": {
-    "available": "Disponible para proyectos",
+    "available": "Abierto a oportunidades de trabajo",
     "role": "Desarrollador Fullstack · Guayaquil, Ecuador",
-    "intro": "Construyo sistemas web y móviles completos — desde la API hasta la interfaz. Trabajo principalmente con <b>Python</b>, <b>React</b> y <b>Flutter</b>. Estudiante de Ingeniería de Software en la Universidad de Guayaquil, noveno semestre.",
+    "intro": "Construyo sistemas web y móviles completos — desde la API hasta la interfaz. Trabajo principalmente con <b>Python</b>, <b>React</b> y <b>Flutter</b>. Hoy soy pasante en el ERP de Grupo Lucky (<b>.NET</b> y <b>Angular</b>) y curso el décimo y último semestre de Ingeniería de Software en la Universidad de Guayaquil.",
     "viewProjects": "Ver proyectos",
     "aboutMe": "Sobre mí"
   },
@@ -36,7 +36,6 @@
     "title": "Proyectos",
     "count": "{count} proyectos — sistemas reales, herramientas propias y trabajo freelance.",
     "empty": "No hay proyectos en esta área todavía.",
-    "comingSoon": "próximamente",
     "filters": {
       "all": "Todos",
       "fullstack": "Fullstack",
@@ -67,7 +66,8 @@
   },
   "footer": {
     "location": "Mickaell Morán · Guayaquil, Ecuador",
-    "email": "Email"
+    "email": "Email",
+    "classic": "Primera versión"
   },
   "cv": {
     "download": "Descargar PDF"
@@ -86,6 +86,43 @@
     "aboutTitle": "Sobre mí",
     "aboutDescription": "Desarrollador fullstack freelance. Python, React, Flutter. Guayaquil, Ecuador.",
     "cyberTitle": "Ciberseguridad",
-    "cyberDescription": "Writeups y laboratorios de pentesting de Mickaell Morán."
+    "cyberDescription": "Writeups y laboratorios de pentesting de Mickaell Morán.",
+    "classicTitle": "Primera versión"
+  },
+  "tele": {
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "mailbox": "Buzón",
+    "contact": "Contacto",
+    "switch": "EN",
+    "switchLabel": "Ver en inglés",
+    "loading": "Encendiendo el televisor",
+    "failTitle": "Este equipo no pudo encender la tele",
+    "failText": "Necesita WebGL, que aquí está apagado o no existe. El resto del sitio funciona igual.",
+    "failLink": "Entrar a la primera versión",
+    "firstTitle": "Desarrollador fullstack en Guayaquil",
+    "firstText": "Hoy trabajo en el ERP corporativo de Grupo Lucky. Cambia de canal para ver mis proyectos, o toca las cosas del escritorio.",
+    "prevLabel": "Canal anterior",
+    "nextLabel": "Canal siguiente",
+    "prev": "Canal −",
+    "next": "Canal +",
+    "cv": "Descargar CV",
+    "arrowsLabel": "Flechas de la ocarina y del juego",
+    "left": "Izquierda",
+    "up": "Arriba",
+    "down": "Abajo",
+    "right": "Derecha",
+    "putAway": "Guardar ocarina",
+    "exitGame": "Salir del juego",
+    "glassesOff": "Quitarme los lentes",
+    "sound": "Sonido",
+    "swipe": "Desliza para ver el escritorio",
+    "close": "Cerrar",
+    "boxTitle": "Déjame un mensaje",
+    "boxText": "Lo leo primero yo y después lo publico aquí.",
+    "name": "Nombre",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "boxList": "Lo que han dejado"
   }
 }
